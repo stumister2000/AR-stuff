@@ -25,7 +25,10 @@ const Models=(()=>{
   cupboard:(g,i,c)=>{const p=i.plinth?10:0,m=wood(c);if(p)box(g,i.w,p,i.d-6,0,0,-3,m);box(g,i.w,i.h-p,i.d-3,0,p,-1.5,m);const n=i.n||1,dw=i.w/n;for(let k=0;k<n;k++){const side=n===1?1:(k%2?-1:1);shaker(g,dw,i.h-p,-i.w/2+dw*(k+.5),p,i.d/2-3,c,side,i.upper?14:i.h-16)}if(i.upper)box(g,i.w+3,3,i.d+3,0,i.h,1.5,m)},
   drawers:(g,i,c)=>{const m=wood(c);box(g,i.w,10,i.d-6,0,0,-3,m);box(g,i.w,i.h-10,i.d-3,0,10,-1.5,m);const h=(i.h-10)/4;for(let k=0;k<4;k++){box(g,i.w-.6,h-.8,2,0,10+k*h+.4,i.d/2-1.6,m);if(c.brass)box(g,14,1.6,2.4,0,10+k*h+h/2,i.d/2,M('#c9a24a',{metalness:.6,roughness:.3}));else mesh(g,new T.SphereGeometry(1.5,12,8),steel(),0,10+k*h+h/2,i.d/2+.8)}},
   ucorner:(g,i,c)=>{const a=i.w/2,s=new T.Shape();s.moveTo(-a,a);s.lineTo(a,a);s.lineTo(a,a-33);s.lineTo(a-27,-a);s.lineTo(-a,-a);const geo=(h)=>{const e=new T.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});e.rotateX(-Math.PI/2);return e};const m=wood(c);mesh(g,geo(i.h),m,0,0,0);mesh(g,geo(3),m,0,i.h,0).scale.set(1.04,1,1.04);const d=new T.Group();shaker(d,37,i.h,0,0,0,c,-1,14);d.position.set(a-13.5,0,a-13.5);d.rotation.y=Math.PI/4;g.add(d)},
-  worktop:(g,i,c)=>{const m=M(c.fin.top,{map:'stone',roughness:.25});box(g,i.w,i.h,i.d,0,0,0,m);box(g,i.w,8,2,0,i.h,-i.d/2+1,m)},
+  worktop:(g,i,c)=>{const m=M(c.fin.top,{map:'stone',roughness:.25});box(g,i.w,i.h,i.d,0,0,0,m);if(!i.flat)box(g,i.w,8,2,0,i.h,-i.d/2+1,m)},
+  bartop:(g,i)=>box(g,i.w,i.h,i.d,0,0,0,M('#d9bd92',{map:'wood',roughness:.5})),
+  stool:(g,i)=>{const m=black();cyl(g,i.w/2,i.w/2,3,0,i.h-3,0,m);for(const a of[-1,1])for(const b of[-1,1])bar(g,1.1,i.h-3,a*i.w*.3,(i.h-3)/2,b*i.w*.3,m,'y');for(const s of[-1,1]){bar(g,.8,i.w*.6,0,20,s*i.w*.3,m);bar(g,.8,i.w*.6,s*i.w*.3,20,0,m,'z')}},
+  pendant:(g,i)=>{const m=M('#1b1d1f',{roughness:.35,side:2});mesh(g,new T.CylinderGeometry(3,i.w/2,18,32,1,true),m,0,9,0);bar(g,.4,i.h-18,0,18+(i.h-18)/2,0,m,'y');mesh(g,new T.SphereGeometry(5,16,12),M('#fff',{emissive:0xffe2b0,emissiveIntensity:1}),0,6,0)},
   sink:(g,i)=>{const s=steel();box(g,i.w,.6,i.d,0,0,0,s);box(g,i.w-5,.3,i.d-5,0,.5,0,M('#6f7579',{metalness:.5,roughness:.4}));bar(g,1.2,24,0,12,-i.d/2-3,s,'y');bar(g,1.1,18,0,24,-i.d/2+6,s,'z')},
   hob:(g,i)=>{box(g,i.w,i.h,i.d,0,0,0,M('#08090a',{roughness:.12}));for(const[x,z,r]of[[-15,-11,8],[-14,12,10],[13,-11,10],[14,12,8]]){const o=mesh(g,new T.RingGeometry(r-.4,r,40),M('#777'),x,i.h+.1,z);o.rotation.x=-Math.PI/2}},
   oven:(g,i,c)=>{const m=wood(c);box(g,i.w,18,i.d-3,0,0,-1.5,m);box(g,i.w,i.h-18,i.d-3,0,18,-1.5,steel());box(g,i.w-1,i.h-19,2,0,18.5,i.d/2-2,steel());box(g,i.w-14,34,.6,0,26,i.d/2-.8,M('#090a0b',{roughness:.12}));bar(g,1.1,i.w-10,0,67,i.d/2+3,steel());box(g,14,4,.5,-10,76,i.d/2-.8,black());for(const x of[8,18])bar(g,1.8,3,x,78,i.d/2,steel(),'z')},
@@ -59,14 +62,19 @@ const Models=(()=>{
   towels:(g,i)=>{for(const[x,n]of[[-26,'#8d9296'],[-2,'#f1efe9'],[30,'#e9d9d2']])box(g,20,i.h,i.d*.4,x,0,i.d/2,M(n))},
  };
  const build=(i,c)=>{const g=new T.Group();(B[i.type]||B.box)(g,i,c);g.position.set(i.x,i.y,i.z);g.rotation.y=i.r*Math.PI/180;g.userData.id=i.id;return g};
- const room=(R,F)=>{const g=new T.Group(),wm=M(F.wall,{roughness:.9}),add=(w,h,x,y,z,ry,rx,m,cast)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);o.receiveShadow=true;g.add(o);return o};
+ const room=(R,F,L)=>{const g=new T.Group(),wm=M(F.wall,{roughness:.9}),add=(w,h,x,y,z,ry,rx,m,cast)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);o.receiveShadow=true;g.add(o);return o};
   const surf=(name,color,w,h,size,rough)=>{const t=tex[name].clone();t.needsUpdate=true;t.repeat.set(w/size,h/size);return new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),map:t,roughness:rough})};
   add(R.W,R.D,R.W/2,0,R.D/2,0,-Math.PI/2,surf('mosaic',F.floor,R.W,R.D,50,.6));
   add(R.W,R.D,R.W/2,R.H,R.D/2,0,Math.PI/2,M('#e6e3de',{roughness:.95}));
-  add(R.W,R.H,R.W/2,R.H/2,0,0,0,wm);add(R.W,R.H,R.W/2,R.H/2,R.D,Math.PI,0,wm);
+  add(R.W,R.H,R.W/2,R.H/2,0,0,0,wm);
+  const back=(a,b,lo,hi)=>add(b-a,hi-lo,(a+b)/2,(lo+hi)/2,R.D,Math.PI,0,wm);
+  if(!L)back(0,R.W,0,R.H);else{const a=L==='open'?62:122,w=R.W-a,hd=R.H-25;back(0,a,0,R.H);back(a,R.W,hd,R.H);
+   const beam=box(g,w,25,12,a+w/2,hd,R.D+6,wm);beam.userData.beam=true;
+   if(L==='bar'){box(g,w,90,12,a+w/2,0,R.D+6,wm);box(g,w,8,1.5,a+w/2,0,R.D-.8,M('#f3eee0'))}
+   const f=add(R.W,170,R.W/2,-.1,R.D+85,0,-Math.PI/2,M('#a98f6c',{map:'wood',roughness:.7}))}
   add(R.D,R.H,0,R.H/2,R.D/2,Math.PI/2,0,wm);add(R.D,R.H,R.W,R.H/2,R.D/2,-Math.PI/2,0,wm);
   add(R.W,52,R.W/2,116,.4,0,0,surf('tile',F.tile,R.W,52,42,.45));add(R.D-58,52,.4,116,(R.D-58)/2,Math.PI/2,0,surf('tile',F.tile,R.D-58,52,42,.45));
   add(62,42,31,111,R.D-58.4,Math.PI,0,surf('tile',F.tile,62,42,42,.45));add(62,52,R.W-.4,111,31,-Math.PI/2,0,surf('tile',F.tile,62,42,42,.45)).scale.y=.8;
-  const s=new T.Mesh(new T.BoxGeometry(R.W+16,8,R.D+16),M('#083745'));s.position.set(R.W/2,-4.3,R.D/2);s.receiveShadow=true;g.add(s);return g};
+  const s=new T.Mesh(new T.BoxGeometry(R.W+16,8,R.D+16+(L?170:0)),M('#083745'));s.position.set(R.W/2,-4.3,R.D/2+(L?85:0));s.receiveShadow=true;g.add(s);return g};
  return{build,room};
 })();
