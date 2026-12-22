@@ -131,7 +131,7 @@ const WALL_LAYOUTS=(W,D)=>[
  {k:'open',t:'Open plan with a peninsula',tag:'My pick',
   s:'Take out the whole wall. The fridge moves to the end of the oven run, and its old spot becomes a peninsula with drawers on the kitchen side and stools on the other. The kitchen becomes a U shape that faces the next room.',
   g:'The biggest change: a clear prep area, two seats and daylight. It reuses your fridge, its housing, the drawers and a cupboard.',l:'You lose the wall cupboard right of the hood, and cooking smells travel, so the hood must work well.',
-  c:'Leaves about 88 cm to walk past the peninsula. Keep the 30 cm of worktop between the hob and the fridge clear. The peninsula and shortened worktop need a stone cut, so get a quote. The new cupboard won't match the maple, so paint all the doors together.',
+  c:'Leaves about 88 cm to walk past the peninsula. Keep the 30 cm of worktop between the hob and the fridge clear. The peninsula and shortened worktop need a stone cut, so get a quote. The new cupboard will not match the maple, so paint all the doors together.',
   hide:['glass','cork','dutch','u-right','cbox2','fdoor','jug','crisps'],off:['trones','door','light','wall'],
   move:{ext:{x:W-3.5,y:125,z:D-103,r:270},blanket:{x:W-2.5,y:95,z:D-117,r:270},fridge:{x:W-30,z:29,r:0},'b-right':{x:165,w:30},'top-hob':{x:(W-60+62)/2,w:W-122},
    'b-drawers':{x:91,z:D-29,r:180},board:{x:W-1,z:92,y:120,r:270},coffee:{x:20,z:D-79,r:90},knives:{x:168,z:15},bread:{x:166,z:40},mop:{z:D-128}},
