@@ -1,6 +1,6 @@
 # Kitchen planner
 
-An editable 3D model of the kitchen, estimated from photos, with IKEA ideas and three wall-removal layouts you can switch on and off.
+An editable 3D model of the kitchen and living room, estimated from photos, with IKEA ideas and four wall-removal layouts you can switch on and off.
 
 - `index.html`: page and styles
 - `kitchen-data.js`: room, items, IKEA products and ideas (centimetres)
