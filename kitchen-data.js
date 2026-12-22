@@ -64,15 +64,18 @@ const START=[
 ];
 const U='https://www.ikea.com/ie/en/p/';
 const P={
- lagan:{n:'LAGAN integrated dishwasher, 60 cm',p:349,u:U+'lagan-integrated-dishwasher-20568020/'},
- hallbar:{n:'HÅLLBAR pull-out waste sorting, 22 l',p:39,u:U+'hallbar-waste-sorting-solution-with-pull-out-light-grey-s09308825/'},
+ rengora:{n:'RENGÖRA integrated dishwasher, 60 cm',p:399,u:U+'rengoera-integrated-dishwasher-ikea-300-80475607/'},
+ hallbar:{n:'HÅLLBAR pull-out waste sorting, 22 l',p:41,u:U+'hallbar-waste-sorting-solution-with-pull-out-light-grey-s09308825/'},
  trones:{n:'TRONES storage, white, 2-pack',p:29,u:U+'trones-shoe-cabinet-storage-white-00397307/'},
  mittled:{n:'MITTLED worktop light, 80 cm',p:35,u:U+'mittled-led-kitchen-worktop-lighting-strip-dimmable-white-70528611/'},
- lack:{n:'LACK wall shelf, white, 110x26 cm',p:15,u:'https://www.ikea.com/ie/en/cat/lack-series-09063/'},
+ driver:{n:'TRÅDFRI driver, 30 W',p:25,u:U+'tradfri-driver-for-wireless-control-smart-grey-60342656/'},
+ cord:{n:'VÅGDAL connection cord, 3.5 m',p:4,u:U+'vagdal-connection-cord-white-70463600/'},
+ supply:{n:'FÖRNIMMA power supply cord, 3.5 m',p:9,u:U+'foernimma-power-supply-cord-10446883/'},
+ lack:{n:'LACK wall shelf, white, 110x26 cm',p:15,u:U+'lack-wall-shelf-white-90282180/'},
  rail:{n:'HULTARP rail, black, 60 cm',p:7,u:U+'hultarp-rail-black-00448769/'},
  knife:{n:'KUNGSFORS magnetic knife rack, 56 cm',p:15,u:U+'kungsfors-magnetic-knife-rack-stainless-steel-40334921/'},
  variera:{n:'VARIERA shelf insert, 45.5x29x16 cm',p:9,u:U+'variera-shelf-insert-white-80542961/'},
- bagg:{n:'BAGGANÄS handle, brass-colour, 143 mm, 2-pack',p:10,u:U+'bagganaes-handle-brass-colour-00338407/'},
+ bagg:{n:'BAGGANÄS handle, brass-colour, 143 mm, 2-pack',p:12,u:U+'bagganaes-handle-brass-colour-00338407/'},
  raskog:{n:'RÅSKOG trolley, 35x45x77 cm',p:35,u:U+'raskog-trolley-white-30586783/'},
  skadis:{n:'SKÅDIS pegboard, white, 76x56 cm',p:19,u:U+'skadis-pegboard-white-10321618/'},
 };
@@ -80,13 +83,13 @@ const P={
 const IDEAS=[
  {k:'door',t:'Refit the fridge door',s:'The door is off and leaning on the side panel, and the trim above looks loose. The hinges are still there, so this is probably a repair, not a purchase.',c:'Check whether the hinges or the plastic door sliders failed. Fridge brands sell slider kits.',hide:['fdoor','crisps']},
  {k:'clear',t:'Clear the hob and the floor',s:'Kitchen roll and bread bags are sitting right beside the hob, which is a fire risk. The bags, boxes and loose planks take up the only standing space.',c:'Do this first. It costs nothing.',hide:['roll','bread','pan','shop-bag','home-box','planks','bags']},
- {k:'dish',t:'Put a dishwasher in the empty bay',s:'The gap beside the sink looks like an old appliance space, with a socket at the back and the sink plumbing next door. A dishwasher also clears the draining area.',c:'Before buying: confirm at least 60 cm clear width, the height under the worktop, and a water and waste connection. The door front is sold separately and must be made to match. Turning this on also adds the pull-out bins.',with:'bins',hide:['bin','bin2','bags','rack'],add:[I('n-dish','LAGAN dishwasher','dishwasher',30,0,203,60,82,57,90,{sku:'lagan'})]},
+ {k:'dish',t:'Put a dishwasher in the empty bay',s:'The gap beside the sink looks like an old appliance space, with a socket at the back and the sink plumbing next door. A dishwasher also clears the draining area.',c:'Before buying: the machine is 59.8 cm wide and 55.5 cm deep, and needs 82 to 90 cm of height under the worktop. Confirm the water and waste connection. The door front is sold separately and must be made to match. IKEA buyers rate it 3.1 out of 5. LAGAN is €50 cheaper but rated 2.7. Turning this on also adds the pull-out bins.',with:'bins',hide:['bin','bin2','bags','rack'],add:[I('n-dish','RENGÖRA dishwasher','dishwasher',30,0,203,60,82,57,90,{sku:'rengora'})]},
  {k:'bins',t:'Move the bins inside a cupboard',s:'Two pull-out bins replace the tall bin, the small bin and the carrier bags on the floor.',c:'They are drawn pulled out of the sink cupboard. Check they clear the waste pipe.',hide:['bin','bin2','bags'],add:[I('n-bin1','HÅLLBAR bin, general','pullbin',76,8,112,28,38,34,90,{sku:'hallbar'}),I('n-bin2','HÅLLBAR bin, recycling','pullbin',76,8,148,28,38,34,90,{sku:'hallbar'})]},
- {k:'light',t:'Light the coffee and prep corner',s:'The left run already has lights under the cupboards. The right side is in shadow, exactly where you prep and make coffee.',c:'Needs a driver and cable, sold separately. Confirm which one on the product page.',add:[I('n-led','MITTLED light','led',196,140.8,14,80,1.2,3,0,{...W,sku:'mittled'})]},
- {k:'wall',t:'Use the bare wall over the radiator',s:'Two shelves take the coffee gear and dry goods. The knife rack and rail free the worktop end and get the tea towels off the radiator.',c:'Drawn clear of the open door. Use fixings suited to the wall, and keep food off the space right above the radiator.',hide:['knives','towels'],add:[I('n-sh1','LACK shelf, lower','shelf',227,150,67,110,5,26,270,{...W,sku:'lack'}),I('n-sh2','LACK shelf, upper','shelf',227,186,67,110,5,26,270,{...W,sku:'lack'}),I('n-knife','KUNGSFORS knife rack','kniferack',239,118,31,56,4,2,270,{...W,sku:'knife'}),I('n-rail','HULTARP rail with towels','rail',237,124,96,60,3,6,270,{...W,sku:'rail'})]},
+ {k:'light',t:'Light the coffee and prep corner',s:'The left run already has lights under the cupboards. The right side is in shadow, exactly where you prep and make coffee.',c:'The price includes the driver and two cords it needs. It plugs in, so check for a free socket. A remote is extra.',buy:[['driver',1],['cord',1],['supply',1]],add:[I('n-led','MITTLED light','led',196,140.8,14,80,1.2,3,0,{...W,sku:'mittled'})]},
+ {k:'wall',t:'Use the bare wall over the radiator',s:'Two shelves take the coffee gear and dry goods. The knife rack and rail free the worktop end and get the tea towels off the radiator.',c:'Drawn clear of the open door. Each shelf holds 10 kg at most. Use fixings suited to the wall, and keep food off the space right above the radiator.',hide:['knives','towels'],add:[I('n-sh1','LACK shelf, lower','shelf',227,150,67,110,5,26,270,{...W,sku:'lack'}),I('n-sh2','LACK shelf, upper','shelf',227,186,67,110,5,26,270,{...W,sku:'lack'}),I('n-knife','KUNGSFORS knife rack','kniferack',239,118,31,56,4,2,270,{...W,sku:'knife'}),I('n-rail','HULTARP rail with towels','rail',237,124,96,60,3,6,270,{...W,sku:'rail'})]},
  {k:'trones',t:'Add slim storage under the glass blocks',s:'At 18 cm deep, these hold bags, cloths and post without narrowing the way in. They replace the pile beside the fridge.',c:'Fix them to the wall. They only fit once the fridge door is back on.',hide:['cork','dutch'],add:[I('n-tr1','TRONES, lower','trones',152,10,286,52,39,18,180,{...W,sku:'trones',q:.5}),I('n-tr2','TRONES, upper','trones',152,50,286,52,39,18,180,{...W,sku:'trones',q:.5})]},
  {k:'insert',t:'Double up the cupboard shelves',s:'Three shelf inserts make a second layer for plates and mugs, so the boxes and basket can come down from the cupboard tops.',c:'They sit inside the cupboards, so they are not drawn. Measure the shelf depth first.',hide:['basket','cbox','cbox2','grill'],buy:[['variera',3]]},
- {k:'handles',t:'Change the handles',s:'The cheapest cosmetic change. Fifteen doors need eight 2-packs. Pair it with painted doors under Room.',c:'Measure the hole spacing on a current handle. If it differs, you would have to fill and redrill.',buy:[['bagg',8]]},
+ {k:'handles',t:'Change the handles',s:'The cheapest cosmetic change. Fifteen doors need eight 2-packs. Pair it with painted doors under Room.',c:'These need holes 128 mm apart. Measure a current handle first. If it differs, you would have to fill and redrill.',buy:[['bagg',8]]},
 ];
 const PRESETS=[['As it is',[]],['Quick wins',['door','clear','bins','light','wall','trones','insert']],['Full plan',IDEAS.map(i=>i.k)]];
 const CAT=[

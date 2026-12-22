@@ -9,4 +9,4 @@ An editable 3D model of the kitchen, estimated from photos, with IKEA ideas you 
 
 To run it, serve the folder (`python3 -m http.server`) and open the page. It loads three.js from a CDN.
 
-Dimensions are estimates, not a survey. Prices came from IKEA Ireland search listings in December 2026.
+Dimensions are estimates, not a survey. Prices were checked on ikea.com/ie on 22 December 2026.
