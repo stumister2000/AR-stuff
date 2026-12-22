@@ -72,11 +72,13 @@ const Models=(()=>{
   dogbed:(g,i)=>{const m=M(i.color||'#2f6f86',{roughness:.9});box(g,i.w-10,9,i.d-10,0,0,0,m);box(g,i.w,i.h,11,0,0,-i.d/2+5.5,m);for(const s of[-1,1])box(g,11,i.h-3,i.d-10,s*(i.w/2-5.5),0,3,m);box(g,i.w-20,12,9,0,0,i.d/2-5,m)},
   bike:(g,i)=>{const m=black();for(const s of[-1,1])box(g,i.w-8,5,6,0,0,s*(i.d/2-4),m);const f=cyl(g,20,20,6,0,24,8,M('#2d3034'));f.rotation.x=0;f.rotation.z=Math.PI/2;bar(g,3,i.h-20,0,(i.h-20)/2+4,18,m,'y');bar(g,3,70,0,45,-16,m,'y');box(g,18,6,26,0,80,-16,m);bar(g,1.6,40,0,i.h-14,18,m);box(g,22,14,2,0,i.h-10,20,m)},
   chair:(g,i)=>{const m=M('#c08d4c',{map:'wood',roughness:.5});for(const a of[-1,1]){box(g,4,45,4,a*(i.w/2-3),0,i.d/2-3,m);box(g,4,i.h,4,a*(i.w/2-3),0,-i.d/2+3,m)}box(g,i.w,5,i.d,0,43,0,black());box(g,i.w-6,8,2.5,0,i.h-9,-i.d/2+3,m);for(const x of[-12,-4,4,12])box(g,3,38,1.5,x,50,-i.d/2+3,m)},
-  shade:(g,i)=>{const h=i.h-20;mesh(g,new T.CylinderGeometry(i.w/2*.84,i.w/2,h,36,1,true),M('#235564',{side:2,roughness:.85}),0,h/2,0);bar(g,.4,20,0,h+10,0,black(),'y');mesh(g,new T.SphereGeometry(6,14,10),M('#fff',{emissive:0xfff0d5,emissiveIntensity:.8}),0,h/2,0)},
+  office:(g,i)=>{const m=M('#c9ccce'),k=M('#8b9094');for(let a=0;a<5;a++){const o=box(g,4,4,i.w/2,0,5,0,k);o.position.x=Math.sin(a*1.257)*i.w/4;o.position.z=Math.cos(a*1.257)*i.w/4;o.rotation.y=a*1.257}bar(g,2.5,36,0,26,0,k,'y');box(g,50,7,48,0,44,0,m);const b=box(g,46,52,4,0,56,-24,m);b.rotation.x=-.12;box(g,28,14,4,0,i.h-15,-29,m);for(const s of[-1,1])box(g,5,4,28,s*28,66,0,k)},
+  cactus:(g,i)=>{cyl(g,15,11,24,0,0,0,M('#23272b'));const m=M('#2c5a38',{roughness:.8});for(const[x,z,r,h]of[[0,0,6,i.h-24],[-11,3,4.5,i.h*.6],[11,-2,4.5,i.h*.68]])cyl(g,r,r,h,x,22,z,m)},
+  shade:(g,i)=>{const h=i.h-20;mesh(g,new T.CylinderGeometry(i.w/2*.84,i.w/2,h,36,1,true),M(i.color||'#235564',{side:2,roughness:.85}),0,h/2,0);bar(g,.4,20,0,h+10,0,black(),'y');mesh(g,new T.SphereGeometry(6,14,10),M('#fff',{emissive:0xfff0d5,emissiveIntensity:.8}),0,h/2,0)},
   towels:(g,i)=>{for(const[x,n]of[[-26,'#8d9296'],[-2,'#f1efe9'],[30,'#e9d9d2']])box(g,20,i.h,i.d*.4,x,0,i.d/2,M(n))},
  };
  const build=(i,c)=>{const g=new T.Group();(B[i.type]||B.box)(g,i,c);g.position.set(i.x,i.y,i.z);g.rotation.y=i.r*Math.PI/180;g.userData.id=i.id;return g};
- const room=(R,F,L)=>{const g=new T.Group(),wm=M(F.wall,{roughness:.9}),add=(w,h,x,y,z,ry,rx,m,cast)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);o.receiveShadow=true;g.add(o);return o};
+ const room=(R,F,L,dw,door)=>{const g=new T.Group(),wm=M(F.wall,{roughness:.9}),add=(w,h,x,y,z,ry,rx,m,cast)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);o.receiveShadow=true;g.add(o);return o};
   const surf=(name,color,w,h,size,rough)=>{const t=tex[name].clone();t.needsUpdate=true;t.repeat.set(w/size,h/size);return new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),map:t,roughness:rough})};
   add(R.W,R.D,R.W/2,0,R.D/2,0,-Math.PI/2,L==='open'||L==='dine'?surf('plank','#dcc198',R.W,R.D,120,.5):surf('mosaic',F.floor,R.W,R.D,50,.6));
   add(R.W,R.D,R.W/2,R.H,R.D/2,0,Math.PI/2,M('#e6e3de',{roughness:.95}));
@@ -86,15 +88,19 @@ const Models=(()=>{
   const lw=M('#cfcad3',{roughness:.9}),Z=R.D+12,E=Z+R.LD,open=L==='open'||L==='dine',a=!L?R.W:open?62:122,w=R.W-a,hd=R.H-25,cut=o=>{o.userData.cut=true;return o};
   add(a,R.H,a/2,R.H/2,R.D,Math.PI,0,wm);cut(box(g,a,R.H,11.9,a/2,0,R.D+6.05,lw));
   if(L){cut(box(g,w,25,11.9,a+w/2,hd,R.D+6.05,lw));if(L==='bar')box(g,w,90,12,a+w/2,0,R.D+6,lw)}
-  const lam=(w,d,x,z)=>add(w,d,x,0,z,0,-Math.PI/2,surf('plank','#dcc198',w,d,120,.5));
-  lam(R.LW,R.LD,R.LW/2,Z+R.LD/2);if(L)lam(R.W,12,R.W/2,R.D+6);if(R.LW>R.W)lam(R.LW-R.W,122,(R.LW+R.W)/2,Z-61);
-  add(R.LW,R.LD,R.LW/2,R.H,Z+R.LD/2,0,Math.PI/2,M('#eceae6',{roughness:.95}));
-  add(R.LD,R.H,0,R.H/2,Z+R.LD/2,Math.PI/2,0,lw);add(R.LD+122,R.H,R.LW,R.H/2,Z+(R.LD-122)/2,-Math.PI/2,0,lw);add(R.LW,R.H,R.LW/2,R.H/2,E,Math.PI,0,lw);
-  if(R.LW>R.W)cut(add(R.LW-R.W,R.H,(R.LW+R.W)/2,R.H/2,Z-122,0,0,lw));
-  cut(add(R.D,R.H,R.W+4,R.H/2,R.D/2,Math.PI/2,0,lw));
-  add(R.D,R.H,0,R.H/2,R.D/2,Math.PI/2,0,wm);add(R.D,R.H,R.W,R.H/2,R.D/2,-Math.PI/2,0,wm);
+  const lam=(w,d,x,z)=>add(w,d,x,0,z,0,-Math.PI/2,surf('plank','#dcc198',w,d,120,.5)),lid=(w,d,x,z)=>add(w,d,x,R.H,z,0,Math.PI/2,M('#eceae6',{roughness:.95}));
+  /* Desk side: from B (hall wall) to N (entrance and cupboard wall), out to x = X. */
+  const B=Z-122,N=Math.min(B+R.AD,E-1),X=Math.max(R.AW,R.LW+1),mid=(p,q)=>(p+q)/2;
+  for(const f of[lam,lid]){f(R.LW,R.LD,R.LW/2,mid(Z,E));f(X-R.W,122,mid(R.W,X),mid(B,Z));f(X-R.LW,N-Z,mid(R.LW,X),mid(Z,N));if(L)f(R.W,12,R.W/2,R.D+6)}
+  add(R.LD,R.H,0,R.H/2,mid(Z,E),Math.PI/2,0,lw);add(E-N,R.H,R.LW,R.H/2,mid(N,E),-Math.PI/2,0,lw);add(R.LW,R.H,R.LW/2,R.H/2,E,Math.PI,0,lw);
+  add(N-B,R.H,X,R.H/2,mid(B,N),-Math.PI/2,0,lw);add(X-R.LW,R.H,mid(R.LW,X),R.H/2,N,Math.PI,0,lw);cut(add(X-R.W,R.H,mid(R.W,X),R.H/2,B,0,0,lw));
+  add(R.D,R.H,0,R.H/2,R.D/2,Math.PI/2,0,wm);
+  /* Door wall, built around the doorway: kept, opened up or walled up. */
+  const side=(p,q,lo,hi)=>{if(q-p<1||hi-lo<1)return;add(Math.min(q,R.D)-p,hi-lo,R.W,mid(lo,hi),mid(p,Math.min(q,R.D)),-Math.PI/2,0,wm);cut(box(g,8,hi-lo,q-p,R.W+4.05,lo,mid(p,q),lw))};
+  if(dw==='close'||!door)side(0,Z,0,R.H);
+  else{const p=Math.max(1,door.z-door.w/2-7),q=Math.min(R.D-3,door.z+door.w/2+7),t=dw==='open'?hd:Math.min(R.H,door.h+42);side(0,p,0,R.H);side(q,Z,0,R.H);side(p,q,t,R.H)}
   add(R.W,52,R.W/2,116,.4,0,0,surf('tile',F.tile,R.W,52,42,.45));add(R.D-58,52,.4,116,(R.D-58)/2,Math.PI/2,0,surf('tile',F.tile,R.D-58,52,42,.45));
   add(62,42,31,111,R.D-58.4,Math.PI,0,surf('tile',F.tile,62,42,42,.45));add(62,52,R.W-.4,111,31,-Math.PI/2,0,surf('tile',F.tile,62,42,42,.45)).scale.y=.8;
-for(const[w,d,x,z]of[[R.W+16,R.D+16,R.W/2,R.D/2],[R.LW+16,R.LD+16,R.LW/2,Z+R.LD/2]]){const s=new T.Mesh(new T.BoxGeometry(w,8,d),M('#083745'));s.position.set(x,-4.3,z);s.receiveShadow=true;g.add(s)}return g};
+for(const[w,d,x,z]of[[R.W+16,R.D+16,R.W/2,R.D/2],[R.LW+16,R.LD+16,R.LW/2,Z+R.LD/2],[X-R.W+8,N-B+16,mid(R.W,X)+4,mid(B,N)]]){const s=new T.Mesh(new T.BoxGeometry(w,8,d),M('#083745'));s.position.set(x,-4.3,z);s.receiveShadow=true;g.add(s)}return g};
  return{build,room};
 })();

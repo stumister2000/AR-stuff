@@ -3,7 +3,7 @@
    180 from the glass-block wall, 270 from the radiator wall. */
 const I=(id,name,type,x,y,z,w,h,d,r=0,o={})=>({id,name,type,x,y,z,w,h,d,r,...o});
 const C={clutter:true},W={mount:'wall'};
-const ROOM={W:240,D:295,H:250,LW:380,LD:450};
+const ROOM={W:240,D:295,H:250,LW:380,LD:450,AW:600,AD:315};
 const FIN={doors:'#d8a45c',top:'#17191c',wall:'#efe6d3',floor:'#cdbd9c',tile:'#c3a88c'};
 const START=[
  I('pier','Boxed-in pier','pier',31,0,266,62,250,58,180),
@@ -63,7 +63,7 @@ const START=[
  I('towels','Tea towels on radiator','towels',232,44,125,90,33,10,270,{...W,...C}),
 ];
 
-/* Living room, estimated from two photos. It shares the sink wall's line (x = 0); its big window faces the kitchen. */
+/* Living room, estimated from photos. The desk side (a-) sits beside the kitchen door. It shares the sink wall's line (x = 0); its big window faces the kitchen. */
 const LIVING=[
  I('l-rad','Living room radiator','radiator',112,12,312,110,60,9,0,W),
  I('l-frames','Picture frames','frames',72,115,308.5,90,75,3,0,W),
@@ -82,7 +82,22 @@ const LIVING=[
  I('l-bike','Exercise bike','bike',335,0,715,50,115,60,0,C),
  I('l-table','Dining table','table',116,0,452,139,75,92,90,{color:'#b98545'}),
  I('l-chair','Dining chair','chair',119,0,345,44,95,46,0),
- I('l-shade','Teal ceiling lamp','shade',190,195,540,45,55,45,0),
+ I('l-chair2','Dining chair 2','chair',190,0,452,44,95,46,270),
+ I('l-chair3','Dining chair 3','chair',120,0,543,44,95,46,180),
+ I('l-shade','Teal lamp over the table','shade',125,195,452,45,55,45,0),
+ I('l-shade2','Teal lamp by the window','shade',190,195,650,45,55,45,0),
+ I('a-hall','Door to the back rooms','door',299,0,187.5,76,200,4,0,W),
+ I('a-desk','Desk','table',440,0,222,140,75,70,0,{color:'#d9d4cb'}),
+ I('a-screen','Monitor','box',440,88,208,70,40,5,0,{color:'#17181b'}),
+ I('a-seat','Office chair','office',470,0,290,62,118,62,200),
+ I('a-pics','Black picture frames','frames',430,140,186.5,90,75,3,0,W),
+ I('a-cactus','Cactus','cactus',570,0,215,40,150,40),
+ I('a-cover','Radiator cover','box',588,0,330,130,88,22,270,{color:'#f1efea'}),
+ I('a-bed','Yellow dog bed','dogbed',535,0,405,80,22,60,10,{color:'#dfae1c'}),
+ I('a-front','Door to the entrance hall','door',540,0,498,76,200,4,180,W),
+ I('a-closet','Cupboard door','door',435,0,498,66,200,4,180,W),
+ I('a-light','White pendant','shade',520,185,330,24,65,24,0,{color:'#f2efe8'}),
+ I('a-alarm','Smoke alarm','box',310,246,300,12,4,12,0,{color:'#ffffff'}),
 ];
 START.push(...LIVING);
 const U='https://www.ikea.com/ie/en/p/';
@@ -135,39 +150,39 @@ const DOORS=[['Maple','#d8a45c'],['Off-white','#ece9e1'],['Deep blue','#274a63']
    The pier at the sink corner always stays. */
 const WALL_LAYOUTS=({W,D,LD})=>{
  const Z=D+12,table={'l-table':{x:160,z:D+170,r:0},'l-chair':{x:130,z:D+108,r:0},'l-shade':{x:160,z:D+170}},
-  chairs=[I('L-c1','Dining chair 2','chair',190,0,D+108,44,95,46,0),I('L-c2','Dining chair 3','chair',130,0,D+232,44,95,46,180),I('L-c3','Dining chair 4','chair',190,0,D+232,44,95,46,180)],
+  seats={'l-chair2':{x:190,z:D+108,r:0},'l-chair3':{x:130,z:D+232,r:180}},fourth=I('L-c3','Dining chair 4','chair',190,0,D+232,44,95,46,180),
   safety={ext:{x:W-3.5,y:125,z:D-103,r:270},blanket:{x:W-2.5,y:95,z:D-117,r:270}},
-  open={hide:['glass','cork','dutch','u-right','cbox2','fdoor','jug','crisps','l-frames'],off:['trones','door','light','wall'],full:1},
+  open={hide:['glass','cork','dutch','u-right','cbox2','fdoor','jug','crisps','l-frames'],off:['trones','door','light','wall'],full:1,dw:'open'},
   shift={...safety,fridge:{x:W-30,z:29,r:0},'b-right':{x:165,w:30},'top-hob':{x:(W-60+62)/2,w:W-122},'b-drawers':{x:91,z:D-29,r:180},
    board:{x:W-1,z:92,y:120,r:270},coffee:{x:20,z:D-79,r:90},knives:{x:168,z:15},bread:{x:166,z:40},mop:{z:D-128},'l-rad':{x:175,y:8,z:Z+LD-5,h:45,r:180}},
   m30=I('L-b1','METOD cupboard, 30 cm','cupboard',134.5,0,D-29,30,87,60,180,{n:1,plinth:1,sku:'m30'}),
-  same='Leaves about 88 cm to walk past the peninsula. It needs a stone cut, so get a quote. The new cupboard will not match the maple, so paint all the doors together. The living room floor is drawn running through.';
+  same='Leaves about 88 cm to walk past the peninsula, plus the old doorway. The slim post where the two openings meet may be needed for support, so I left it in. It needs a stone cut, so get a quote. The new cupboard will not match the maple, so paint all the doors together. The living room floor is drawn running through.';
  return[
  {k:'dine',t:'Open plan, keep your table',tag:'My pick',...open,
-  s:'Take out the whole wall. The fridge moves to the end of the oven run, and its old spot becomes a peninsula facing the living room. Your dining table turns side-on behind it, with your teal lamp above.',
+  s:'Take out the whole wall. The fridge moves to the end of the oven run, and its old spot becomes a peninsula facing the living room. The kitchen door goes too, so you can walk in from the desk side or past the table. Your dining table turns side-on, with your teal lamp above.',
   g:'Daylight from the big window reaches the kitchen, you serve straight across to the table, and four can sit down.',l:'You lose the wall cupboard right of the hood. Cooking smells will reach the sofa.',c:same,
-  move:{...shift,...table},add:[m30,I('L-pen','Peninsula worktop (stone, to quote)','worktop',107,87,D-27,90,3,64,180,{flat:1}),...chairs]},
- {k:'open',t:'Open plan, stools instead of a table',tag:'Most floor space',...open,hide:[...open.hide,'l-table','l-chair'],
-  s:'The same open plan, but the peninsula is 30 cm deeper with two stools, and the dining table goes.',
+  move:{...shift,...table,...seats},add:[m30,I('L-pen','Peninsula worktop (stone, to quote)','worktop',107,87,D-27,90,3,64,180,{flat:1}),fourth]},
+ {k:'open',t:'Open plan, stools instead of a table',tag:'Most floor space',...open,hide:[...open.hide,'l-table','l-chair','l-chair2','l-chair3'],
+  s:'The same open plan with the door gone, but the peninsula is 30 cm deeper with two stools, and the dining table goes.',
   g:'The daylight, plus a clear floor between the kitchen and the sofa.',l:'You can only seat two to eat. There is no comfortable room for both the stools and the table where it is now.',c:same,
   move:shift,add:[m30,I('L-pen','Peninsula worktop (stone, to quote)','worktop',107,87,D-14,90,3,90,180,{flat:1}),
    I('L-st1','RÄVSTEN stool','stool',84,0,D+36,33,62,33,0,{sku:'stool'}),I('L-st2','RÄVSTEN stool','stool',130,0,D+36,33,62,33,0,{sku:'stool'}),
    I('L-p1','SKURUP pendant','pendant',85,165,D-8,38,85,38,0,{sku:'skurup'}),I('L-p2','SKURUP pendant','pendant',130,165,D-8,38,85,38,0,{sku:'skurup'})]},
  {k:'bar',t:'Breakfast bar in the wall',tag:'Least building work',
-  s:'Cut the wall down to worktop height beside the fridge and put a bar on top, with two stools on the living room side. No kitchen cupboards move. The table turns side-on to make room.',
-  g:'Two casual seats, some daylight, and a low wall that still hides the washing-up.',l:'You still come in by the old door, and the kitchen stays the same size.',
+  s:'Cut the wall down to worktop height beside the fridge and put a bar on top, with two stools on the living room side. No kitchen cupboards move. The table turns side-on to make room. The door comes out, leaving a clear way in.',
+  g:'Two casual seats, some daylight, and a low wall that still hides the washing-up.',l:'You still walk in at the same spot, and the kitchen stays the same size.',
   c:'The living room radiator slides along behind the fridge. Stools at 62 cm suit a bar at worktop height.',
-  hide:['glass','cork','dutch','l-frames'],off:['trones'],move:{...safety,...table,'l-table':{x:160,z:D+185,r:0},'l-chair':{x:130,z:D+123,r:0},'l-shade':{x:160,z:D+185},'l-rad':{x:58},'l-dog':{z:D+295}},
+  dw:'open',hide:['glass','cork','dutch','l-frames'],off:['trones'],move:{...safety,...table,'l-chair2':{x:130,z:D+247,r:180},'l-chair3':{x:190,z:D+247,r:180},'l-table':{x:160,z:D+185,r:0},'l-chair':{x:130,z:D+123,r:0},'l-shade':{x:160,z:D+185},'l-rad':{x:58},'l-dog':{z:D+295}},
   add:[I('L-bar','EKBACKEN bar top, light oak effect','bartop',(W+122)/2,90,D+12,W-122,3,46,180,{sku:'ekb'}),
    I('L-st1','RÄVSTEN stool','stool',153,0,D+50,33,62,33,0,{sku:'stool'}),I('L-st2','RÄVSTEN stool','stool',210,0,D+50,33,62,33,0,{sku:'stool'}),
    I('L-p1','SKURUP pendant','pendant',153,165,D+14,38,85,38,0,{sku:'skurup'}),I('L-p2','SKURUP pendant','pendant',210,165,D+14,38,85,38,0,{sku:'skurup'})]},
  {k:'pantry',t:'Walk-through with a second run',tag:'Most storage',
-  s:'Open the wall full height beside the fridge and make that the way in. Close up the old door just round the corner, which frees the radiator wall for slim 37 cm cupboards with a second worktop.',
+  s:'Open the wall full height beside the fridge and make that the way in. Take the old door out and wall it up, which frees the radiator wall for slim 37 cm cupboards with a second worktop.',
   g:'About 1.2 m more worktop and four more cupboards, while keeping your table.',l:'Both radiators have to move, and the fridge still blocks half the view.',
-  c:'Ask the fire consultant about closing the door. Leaves about 1.4 m between the two runs. The new cupboards are priced in white, so paint the old doors to match.',
-  hide:['glass','cork','dutch','door','towels','mop','home-box','l-frames'],off:['trones','wall'],
-  move:{...table,ext:{x:W-3.5,y:125,z:D-218,r:270},blanket:{x:W-2.5,y:95,z:D-204,r:270},rad:{w:46,h:170,y:20,z:D-34},'l-rad':{x:58}},
+  c:'Leaves about 1.4 m between the two runs. The new cupboards are priced in white, so paint the old doors to match.',
+  dw:'close',lock:1,hide:['glass','cork','dutch','towels','mop','home-box','l-frames'],off:['trones','wall'],
+  move:{...table,...seats,ext:{x:W-3.5,y:125,z:D-218,r:270},blanket:{x:W-2.5,y:95,z:D-204,r:270},rad:{w:46,h:170,y:20,z:D-34},'l-rad':{x:58}},
   add:[I('L-b1','METOD slim base cupboard 1','cupboard',W-19.5,0,D-160,60,87,39,270,{n:1,plinth:1,sku:'mbase'}),I('L-b2','METOD slim base cupboard 2','cupboard',W-19.5,0,D-100,60,87,39,270,{n:1,plinth:1,sku:'mbase'}),
    I('L-wt','EKBACKEN worktop, light oak effect','bartop',W-20.5,87,D-130,122,3,41,270,{sku:'ekb'}),
-   I('L-w1','METOD wall cupboard 1','cupboard',W-19.5,142,D-160,60,80,39,270,{n:1,upper:1,mount:'wall',sku:'mwall'}),I('L-w2','METOD wall cupboard 2','cupboard',W-19.5,142,D-100,60,80,39,270,{n:1,upper:1,mount:'wall',sku:'mwall'}),...chairs]},
+   I('L-w1','METOD wall cupboard 1','cupboard',W-19.5,142,D-160,60,80,39,270,{n:1,upper:1,mount:'wall',sku:'mwall'}),I('L-w2','METOD wall cupboard 2','cupboard',W-19.5,142,D-100,60,80,39,270,{n:1,upper:1,mount:'wall',sku:'mwall'}),fourth]},
 ]};
